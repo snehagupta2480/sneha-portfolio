@@ -103,6 +103,12 @@ export type Figure = {
   bars: [Bar, Bar];
 };
 
+export type Flow = {
+  title: string;
+  steps: { name: string; detail: string }[];
+  note: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -116,6 +122,7 @@ export type Project = {
   result: string;
   stack: string;
   figure?: Figure;
+  flow?: Flow;
   demo?: "ranking";
   live?: string;
   code: string;
@@ -186,6 +193,15 @@ export const projects: Record<string, Project> = {
     result:
       "A deployed app that covers sign-up, subscription and four AI tools.",
     stack: "React.js, Express.js, PostgreSQL, Clerk, Cloudinary, Vercel",
+    flow: {
+      title: "How a request moves through the app",
+      steps: [
+        { name: "React app", detail: "Clerk handles sign-in and the paid plan" },
+        { name: "Express API", detail: "Neon PostgreSQL stores the data" },
+        { name: "AI services", detail: "Generative AI APIs, with Cloudinary for images" },
+      ],
+      note: "Four tools behind one login: articles, images, background removal and resume review.",
+    },
     live: "https://quick-ai-three-livid.vercel.app/",
     code: "https://github.com/snehagupta2480/QuickAI",
   },

@@ -31,16 +31,17 @@ a:hover{color:var(--line)}
 .theme{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:.6rem 0;cursor:pointer}
 .theme:hover{color:var(--line)}
 
-.hero{padding-block:clamp(2.75rem,7vw,5.5rem) 0}
-h1{font-weight:800;font-size:clamp(2.5rem,6.6vw,5rem);line-height:1.02;letter-spacing:-.028em;max-width:17ch;text-wrap:balance}
-.intro{margin-top:1.5rem;font-size:1.25rem;line-height:1.5;max-width:40rem;color:var(--muted)}
+.hero{padding-block:clamp(2.25rem,4vw,3rem) 0}
+h1{font-weight:800;font-size:clamp(2.5rem,5.4vw,4.25rem);line-height:1.04;letter-spacing:-.028em;max-width:24ch;text-wrap:balance}
+.intro{margin-top:1.25rem;font-size:1.25rem;line-height:1.5;max-width:50rem;color:var(--muted)}
 .intro b{color:var(--ink);font-weight:700}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.5rem}
 .btn{display:inline-block;background:var(--line);color:var(--paper);font-weight:700;text-decoration:none;padding:.8rem 1.35rem .7rem;border-radius:4px}
 .btn:hover{background:var(--ink);color:var(--paper)}
 .actions a:not(.btn){font-weight:600}
 
-.map{margin-top:clamp(2.75rem,6vw,4.5rem);border-top:1px solid var(--rule);padding-top:1.5rem}
+.map{margin-top:2.25rem;border-top:1px solid var(--rule);padding-top:1rem}
+.hint{color:var(--muted);font-size:.98rem}
 .roles{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.75rem}
 .roles .legend{font-weight:700;margin-right:.25rem}
 .roles a{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 0;color:var(--muted);font-weight:600;text-decoration:none}
@@ -51,7 +52,7 @@ h1{font-weight:800;font-size:clamp(2.5rem,6.6vw,5rem);line-height:1.02;letter-sp
 .roles a:hover,.roles a[aria-current]{color:var(--ink)}
 .roles a[aria-current]::before{opacity:1}
 .roles a[aria-current] span{box-shadow:0 2px 0 var(--c)}
-.map svg{display:block;width:100%;height:auto;margin-top:.75rem;overflow:visible}
+.map svg{display:block;width:100%;height:auto;margin-top:.25rem;overflow:visible}
 .map svg.tall{display:none}
 .seg{fill:none;stroke:var(--track);stroke-width:9;stroke-linejoin:round}
 .seg.on{stroke:var(--line);stroke-dasharray:1;animation:draw .65s ease-out}
@@ -105,6 +106,14 @@ dd span{display:block;color:var(--muted)}
 [data-theme=dark] .when-light,:root:not([data-theme=dark]) .when-dark{display:none}
 .page{background:var(--paper);overflow-x:clip}
 
+/* Flow figure */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow li{position:relative;padding:1.9rem 1.25rem 0 0}
+.flow li:not(:last-child)::before{content:"";position:absolute;top:.42rem;left:.5rem;width:100%;height:.4rem;background:var(--line)}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.flow strong,.flow span{display:block}
+.flow span{color:var(--muted);font-size:.98rem;line-height:1.45}
+
 /* Case study pages */
 .case{padding-top:clamp(2.75rem,7vw,5rem)}
 .case-title{font-size:clamp(2.25rem,5.4vw,4rem);max-width:20ch}
@@ -132,6 +141,14 @@ dd span{display:block;color:var(--muted)}
 .ranked b{font-size:1.5rem;font-weight:800;min-width:2.6rem;text-align:right}
 .empty{margin-top:1rem;font-weight:600}
 
+/* Contact */
+[data-theme=dark] .contact{background:var(--wash);color:var(--ink);border-top:9px solid var(--line)}
+[data-theme=dark] .contact :focus-visible{outline-color:var(--line)}
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1rem}
+.mail-row .mail{margin-top:0}
+.copy{font:inherit;font-weight:700;color:inherit;background:none;border:2px solid currentColor;border-radius:4px;padding:.45rem .9rem .35rem;min-width:8.75rem;cursor:pointer}
+.copy:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+
 /* Contact form */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.5rem;max-width:42rem;margin-block:1.75rem 1rem}
 .form label{font-weight:700}
@@ -148,6 +165,10 @@ dd span{display:block;color:var(--muted)}
   .top .wrap{gap:1.1rem} .top .opt{display:none}
   .entry,.row,.table>div{grid-template-columns:minmax(0,1fr)}
   .form{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow li{padding:0 0 1.25rem 2.1rem}
+  .flow li:last-child{padding-bottom:0}
+  .flow li:not(:last-child)::before{top:.5rem;left:.42rem;width:.4rem;height:100%}
   .demo{padding-inline:1.1rem} .demo label{grid-template-columns:7rem minmax(0,1fr) 1.4rem;gap:.7rem}
   .roles{display:grid;gap:.1rem;justify-items:start}
   .map svg.wide{display:none} .map svg.tall{display:block;max-width:24rem}

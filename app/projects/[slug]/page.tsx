@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarFigure } from "@/components/BarFigure";
+import { FlowFigure } from "@/components/FlowFigure";
 import { RankingDemo } from "@/components/RankingDemo";
 import { Shell } from "@/components/Shell";
 import { projects, roles } from "@/lib/content";
@@ -55,6 +56,7 @@ export default async function ProjectPage({ params }: Props) {
           <div>
             <p className="lead">{project.result}</p>
             {project.figure && <BarFigure figure={project.figure} />}
+                {project.flow && <FlowFigure flow={project.flow} />}
           </div>
         </div>
         {project.demo === "ranking" && (

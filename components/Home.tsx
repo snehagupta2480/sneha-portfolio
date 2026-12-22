@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { activities, experience, profile, projects, roles, skills, type Role } from "@/lib/content";
 import { BarFigure } from "./BarFigure";
+import { FlowFigure } from "./FlowFigure";
 import { RoleMap } from "./RoleMap";
 import { Shell } from "./Shell";
 
@@ -60,6 +61,7 @@ export function Home({ role }: { role: Role }) {
               <div>
                 <p className="lead">{project.lead[role]}</p>
                 {project.figure && <BarFigure figure={project.figure} />}
+                {project.flow && <FlowFigure flow={project.flow} />}
                 <p className="stack">{project.stack}</p>
                 <div className="links">
                   <Link href={`/projects/${slug}`}>{project.demo ? "Read the case study and try the demo" : "Read the case study"}</Link>

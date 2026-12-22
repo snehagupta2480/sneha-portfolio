@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { profile, type Role } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
+import { CopyButton } from "./CopyButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 /** Header, footer and line colour shared by every page. */
@@ -34,7 +35,10 @@ export function Shell({
           <h2>Get in touch</h2>
           <p>{formReady ? "Send a message here, or email me directly." : "Email is the quickest way to reach me."}</p>
           {formReady && <ContactForm email={profile.email} />}
-          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div className="mail-row">
+            <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+            <CopyButton text={profile.email} />
+          </div>
           <ul>
             <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href={profile.github} target="_blank" rel="noopener">GitHub</a></li>

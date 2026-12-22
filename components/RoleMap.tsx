@@ -27,7 +27,7 @@ type Layout = {
 const LAYOUTS: Layout[] = [
   {
     className: "wide",
-    viewBox: "57 0 1063 215",
+    viewBox: "57 26 1063 184",
     lines: {
       software: "M70 125H1040",
       data: "M390 112H650L714 48H850",
@@ -70,6 +70,7 @@ export function RoleMap({ role }: { role: Role }) {
           </Link>
         ))}
       </nav>
+      <p className="hint">Select a station to see the details.</p>
       {LAYOUTS.map((layout) => (
         <svg key={layout.className} className={layout.className} viewBox={layout.viewBox} role="group" aria-label="Timeline of my work, drawn as a railway map">
           {ROLES.map((r) => (
